@@ -1,6 +1,7 @@
 import { app, BrowserWindow } from 'electron';
 import path from 'path';
 import { spawn, ChildProcess } from 'child_process';
+import squirrelStartup from 'electron-squirrel-startup';
 
 let backendProcess: ChildProcess | null = null;
 const BACKEND_PORT = 8000; // Default FastAPI port
@@ -41,7 +42,7 @@ function killBackend() {
 }
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
-if (require('electron-squirrel-startup')) {
+if (squirrelStartup) {
     app.quit();
 }
 
