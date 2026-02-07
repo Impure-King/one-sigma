@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Sidebar from './components/Sidebar';
+import Navbar from './components/Navbar';
 import NewTest from './pages/NewTest';
 import RunTest from './pages/RunTest';
 import Reports from './pages/Reports';
@@ -26,26 +26,28 @@ function App() {
 
   return (
     <Router>
-      <div className="flex h-screen bg-gray-950 text-white">
-        <Sidebar />
+      <div className="flex flex-col h-screen bg-gray-950 text-white">
+        <Navbar />
 
-        <main className="flex-1 overflow-auto">
-          {/* Status Bar */}
-          <div className="bg-gray-800 text-xs px-4 py-1 border-b border-gray-700 flex justify-between">
-            <span>One Sigma v0.1.0</span>
-            <span className={status.includes('error') || status.includes('disconnected') ? 'text-red-400' : 'text-green-400'}>
-              {status}
-            </span>
-          </div>
+        {/* Status Bar */}
+        <div className="bg-white text-xs px-4 py-1 border-b border-gray-700 flex justify-between">
+          <span>One Sigma v0.1.0</span>
+          <span className={status.includes('error') || status.includes('disconnected') ? 'text-red-400' : 'text-green-400'}>
+            {status}
+          </span>
+        </div>
 
-          <div className="p-0">
-            <Routes>
-              <Route path="/" element={<Navigate to="/new" replace />} />
-              <Route path="/new" element={<NewTest />} />
-              <Route path="/run" element={<RunTest />} />
-              <Route path="/reports" element={<Reports />} />
-              <Route path="/settings" element={<Settings />} />
-            </Routes>
+        <main className="flex-1 overflow-auto w-full">
+          <div className="w-full max-w-7xl mx-auto p-8 flex justify-center min-h-full">
+            <div className="w-full h-full">
+              <Routes>
+                <Route path="/" element={<Navigate to="/new" replace />} />
+                <Route path="/new" element={<NewTest />} />
+                <Route path="/run" element={<RunTest />} />
+                <Route path="/reports" element={<Reports />} />
+                <Route path="/settings" element={<Settings />} />
+              </Routes>
+            </div>
           </div>
         </main>
       </div>

@@ -1,9 +1,11 @@
-import { app, BrowserWindow } from 'electron';
+const electron = require('electron');
+console.log('Electron module:', electron);
+console.log('app:', electron?.app);
+const { app, BrowserWindow } = electron;
 import path from 'path';
-import { spawn, ChildProcess } from 'child_process';
-import squirrelStartup from 'electron-squirrel-startup';
+const { spawn } = require('child_process');
 
-let backendProcess: ChildProcess | null = null;
+let backendProcess: any = null;
 const BACKEND_PORT = 8000; // Default FastAPI port
 
 function startBackend() {
@@ -24,10 +26,10 @@ function startBackend() {
     }
 
     if (backendProcess) {
-        backendProcess.on('error', (err) => {
+        backendProcess.on('error', (err: Error) => {
             console.error('Failed to start backend process:', err);
         });
-        backendProcess.on('exit', (code, signal) => {
+        backendProcess.on('exit', (code: number | null, signal: NodeJS.Signals | null) => {
             console.log(`Backend process exited with code ${code} and signal ${signal}`);
         });
     }
@@ -41,8 +43,8 @@ function killBackend() {
     }
 }
 
-// Handle creating/removing shortcuts on Windows when installing/uninstalling.
-if (squirrelStartup) {
+// Handle Squirrel startup events on Windows
+if (process.platform === 'win32' && process.argv.includes('--squirrel-firstrun')) {
     app.quit();
 }
 

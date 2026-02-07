@@ -1,6 +1,7 @@
-import { contextBridge, ipcRenderer } from "electron";
-contextBridge.exposeInMainWorld("electronAPI", {
-  // Example API
-  sendMessage: (message) => ipcRenderer.send("message", message),
-  checkBackendStatus: () => fetch("http://127.0.0.1:8000/").then((res) => res.json())
+var contextBridge = require('electron').contextBridge;
+contextBridge.exposeInMainWorld('electronAPI', {
+    // Example API
+    // You can add IPC methods here later
+    checkBackendStatus: function () { return fetch('http://127.0.0.1:8000/').then(function (res) { return res.json(); }); }
 });
+//# sourceMappingURL=preload.js.map
