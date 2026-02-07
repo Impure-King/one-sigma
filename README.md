@@ -2,7 +2,7 @@
 
 A brief description of what this project does and who it's for.
 
-## Not Getting Started
+## Getting Started
 
 ### Prerequisites
 
