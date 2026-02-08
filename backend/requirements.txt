@@ -2,8 +2,9 @@ fastapi
 uvicorn
 pydantic
 websockets
-google-generativeai
+openai
 pyautogui
 mss
 opencv-python
 pillow
+python-dotenv
