@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+websockets
+google-generativeai
+pyautogui
+mss
+opencv-python
+pillow

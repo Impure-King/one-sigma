@@ -1,0 +1,39 @@
+:root {
+  /* Color Palette - Cyberpunk / Futuristic / Premium */
+  --color-primary: #8a2be2; /* BlueViolet */
+  --color-primary-dark: #4b0082; /* Indigo */
+  --color-secondary: #00ced1; /* DarkTurquoise */
+  
+  --bg-color: #0a0a0a; /* Almost Black */
+  --bg-secondary: #121212; /* Very Dark Grey */
+  --bg-glass: rgba(255, 255, 255, 0.05);
+  
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-accent: #00ced1;
+
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-active: var(--color-primary);
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Typography */
+  --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-xxl: 2rem;
+
+  /* Shadows & Effects */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --glass-blur: blur(10px);
+  --transition-speed: 0.3s;
+}
