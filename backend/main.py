@@ -11,6 +11,9 @@ import json
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from agent.core import AgentCore
+from fastapi import HTTPException
+from fastapi.responses import FileResponse
+import glob
 
 app = FastAPI()
 
@@ -67,3 +70,32 @@ async def websocket_endpoint(websocket: WebSocket):
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
+
+
+@app.get('/api/reports')
+def list_reports():
+    files = sorted(glob.glob('reports/report_*.json'), reverse=True)
+    return [os.path.basename(f) for f in files]
+
+
+@app.get('/api/reports/{name}')
+def get_report(name: str):
+    path = os.path.join('reports', name)
+    if not os.path.exists(path):
+        raise HTTPException(status_code=404, detail='Report not found')
+    with open(path, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+
+@app.get('/api/reports/{name}/summary')
+def get_report_summary(name: str):
+    # Accept either .json filename or bare name
+    if not name.endswith('.json'):
+        name_json = f"{name}.json"
+    else:
+        name_json = name
+    txt_name = name_json.replace('.json', '.txt')
+    txt_path = os.path.join('reports', txt_name)
+    if os.path.exists(txt_path):
+        return FileResponse(txt_path, media_type='text/plain', filename=os.path.basename(txt_path))
+    raise HTTPException(status_code=404, detail='Summary not found')

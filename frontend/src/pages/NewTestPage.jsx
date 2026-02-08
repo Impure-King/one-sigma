@@ -5,7 +5,7 @@ import './NewTestPage.css';
 const NewTestPage = () => {
     const navigate = useNavigate();
     const [filePath, setFilePath] = useState('');
-    const [agentType, setAgentType] = useState('simple');
+    const [agentType, setAgentType] = useState('Standard');
 
     const handleStartTest = async (e) => {
         e.preventDefault();
@@ -58,16 +58,16 @@ const NewTestPage = () => {
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="agent-select" className="vis-hidden">Select Agent</label>
+                        <label htmlFor="agent-select" className="vis-hidden">Select Agent Type</label>
                         <select
                             id="agent-select"
                             value={agentType}
                             onChange={(e) => setAgentType(e.target.value)}
                             className="custom-select"
                         >
-                            <option value="simple">Simple Agent</option>
-                            <option value="complex">Complex Agent</option>
-                            <option value="heuristic">Heuristic Agent</option>
+                            <option value="Standard">Standard User</option>
+                            <option value="Senior">Senior (Novice)</option>
+                            <option value="Power User">Power User</option>
                         </select>
                     </div>
 

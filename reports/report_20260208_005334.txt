@@ -1,0 +1,5 @@
+The agent performed a smoke test of **myapp2.exe**, primarily focusing on the calculator’s core arithmetic functions and input handling. I started with basic multiplication (7*9) and verified the correct result of 63, followed by a successful clear (C) operation. I then moved into chained operations to see how the logic holds up under pressure.
+
+A notable issue surfaced during Step 11: the application appears to allow invalid consecutive operators, resulting in a "messy" expression string (`8/2+--5+*`). The display logic doesn't seem to sanitize or prevent multiple operators from being appended back-to-back, which is a major red flag for input validation. I had to manually reset the state using the Clear button just to return the app to a usable testing condition. 
+
+For the next steps, the dev team needs to implement an input mask to prevent multiple consecutive operators. I also recommend a thorough edge-case audit focusing on PEMDAS/BODMAS logic, as the current string handling suggests the backend might struggle with order of operations. Once that's patched, we should finish testing the remaining digits (4, 6, 3, 0) that haven't been touched yet.
