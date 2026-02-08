@@ -1,3 +1,3 @@
-agent-folder/
-node_modules/
-agent/agent_output/
+.venv/
+notebooks/
+.env

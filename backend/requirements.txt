@@ -1,2 +1,10 @@
-fastapi>=0.100.0
-uvicorn>=0.20.0
+fastapi
+uvicorn
+pydantic
+websockets
+openai
+pyautogui
+mss
+opencv-python
+pillow
+python-dotenv

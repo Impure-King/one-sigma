@@ -5,8 +5,8 @@
 ## Features
 
 - **Persona-Driven Testing**: Select from predefined personas (Default, Power User, Senior) or create custom ones.
-- **AI-Powered Decisions**: Uses Google Gemini 1.5 Flash to analyze screenshots and decide actions.
-- **Structured Reports**: Generates Markdown reports with action logs and reasoning traces.
+- **AI-Powered Decisions**: Uses Google Gemini 2.5 Flash to analyze screenshots and decide actions.
+- **Structured Reports**: Generates reports with action logs and reasoning traces.
 - **Modern UI**: React/Electron frontend with a dark theme and intuitive navigation.
 
 ---
@@ -16,7 +16,7 @@
 - **Node.js** 18+ and npm
 - **Python** 3.11+
 - **VirtualBox** (optional, for VM sandbox testing)
-- **Google API Key** (for Gemini AI)
+- **OpenRouter API Key** (for Gemini AI)
 
 ---
 

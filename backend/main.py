@@ -1,113 +1,101 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
-from services.vbox import VBoxController
-import subprocess
+from models import TestConfig
+from ws_manager import manager
 import sys
 import os
-import logging
-from typing import Optional
+import asyncio
+import json
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+# Add project root to path to import agent
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-app = FastAPI(title="One Sigma Controller")
+from agent.core import AgentCore
+from fastapi import HTTPException
+from fastapi.responses import FileResponse
+import glob
 
-from fastapi.staticfiles import StaticFiles
+app = FastAPI()
 
-# Configure CORS
+# CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For development; restrict in production
+    allow_origins=["*"],  # Allow all origins for dev
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-vbox = VBoxController(use_mock=True) # Default to mock for now
-agent_process: Optional[subprocess.Popen] = None
+# Global agent instance
+active_agent = None
 
-# Serve agent output (screenshots, reports)
-# Ensure directory exists
-agent_output_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agent", "agent_output")
-os.makedirs(agent_output_dir, exist_ok=True)
-app.mount("/output", StaticFiles(directory=agent_output_dir), name="output")
+async def broadcast_log(log_entry):
+    await manager.broadcast(json.dumps(log_entry))
 
-@app.get("/")
-async def root():
-    return {"message": "One Sigma Controller is running"}
-
-@app.post("/agent/start")
-def start_agent(persona: str = "default", api_key: Optional[str] = None):
-    global agent_process
-    if agent_process and agent_process.poll() is None:
-        raise HTTPException(status_code=400, detail="Agent is already running")
+@app.post("/api/test/start")
+async def start_test(config: TestConfig, background_tasks: BackgroundTasks):
+    global active_agent
+    if active_agent and active_agent.running:
+        return {"status": "error", "message": "Test already running"}
     
-    # Run agent as a subprocess
+    if not os.path.exists(config.filePath) and "dummy" not in config.filePath.lower() and "test" not in config.filePath.lower():
+         return {"status": "error", "message": f"File not found: {config.filePath}"}
+
     try:
-        # Assuming agent.py is in the sibling directory 'agent'
-        # Get absolute path to agent.py
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        agent_script = os.path.join(os.path.dirname(current_dir), "agent", "agent.py")
-        
-        logger.info(f"Starting agent from: {agent_script}")
-        
-        # Prepare environment
-        env = os.environ.copy()
-        if api_key:
-            env["GOOGLE_API_KEY"] = api_key
-        
-        agent_process = subprocess.Popen(
-            [sys.executable, "-u", agent_script],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            cwd=os.path.dirname(agent_script), # Run in agent dir
-            env=env
-        )
-        return {"status": "started", "pid": agent_process.pid}
+        active_agent = AgentCore(callback=broadcast_log)
     except Exception as e:
-        logger.error(f"Failed to start agent: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        return {"status": "error", "message": f"Failed to initialize agent: {str(e)}"}
 
-@app.post("/agent/stop")
-def stop_agent():
-    global agent_process
-    if agent_process and agent_process.poll() is None:
-        agent_process.terminate()
-        try:
-            agent_process.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            agent_process.kill()
-        agent_process = None
-        return {"status": "stopped"}
-    return {"status": "not running"}
+    background_tasks.add_task(active_agent.run, config)
+    return {"status": "success", "message": "Test started"}
 
-@app.get("/agent/status")
-def get_agent_status():
-    global agent_process
-    running = agent_process is not None and agent_process.poll() is None
-    return {"running": running}
+@app.post("/api/test/stop")
+async def stop_test():
+    global active_agent
+    if active_agent:
+        active_agent.stop()
+        return {"status": "success", "message": "Test stopped"}
+    return {"status": "error", "message": "No test running"}
 
-@app.get("/health")
-async def health_check():
-    return {"status": "ok"}
-
-@app.get("/vms")
-async def list_vms():
-    return {"vms": vbox.list_vms()}
-
-@app.post("/vms/{vm_name}/start")
-async def start_vm(vm_name: str):
+@app.websocket("/ws/logs")
+async def websocket_endpoint(websocket: WebSocket):
+    await manager.connect(websocket)
     try:
-        vbox.start_vm(vm_name)
-        return {"status": "started", "vm": vm_name}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        while True:
+            # Keep connection alive
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        manager.disconnect(websocket)
 
-@app.post("/vms/{vm_name}/stop")
-async def stop_vm(vm_name: str):
-    try:
-        vbox.stop_vm(vm_name)
-        return {"status": "stopped", "vm": vm_name}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
+
+
+@app.get('/api/reports')
+def list_reports():
+    files = sorted(glob.glob('reports/report_*.json'), reverse=True)
+    return [os.path.basename(f) for f in files]
+
+
+@app.get('/api/reports/{name}')
+def get_report(name: str):
+    path = os.path.join('reports', name)
+    if not os.path.exists(path):
+        raise HTTPException(status_code=404, detail='Report not found')
+    with open(path, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+
+@app.get('/api/reports/{name}/summary')
+def get_report_summary(name: str):
+    # Accept either .json filename or bare name
+    if not name.endswith('.json'):
+        name_json = f"{name}.json"
+    else:
+        name_json = name
+    txt_name = name_json.replace('.json', '.txt')
+    txt_path = os.path.join('reports', txt_name)
+    if os.path.exists(txt_path):
+        return FileResponse(txt_path, media_type='text/plain', filename=os.path.basename(txt_path))
+    raise HTTPException(status_code=404, detail='Summary not found')
