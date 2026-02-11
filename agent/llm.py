@@ -66,6 +66,8 @@ class Brain:
         Focus on interacting with the main interface and avoiding repetitive clicks.
         
         To click something, identify the row and column coordinates where the element is located.
+        If an element spans multiple cells, click the cell that best represents its center.
+        If an element contains text or a number attempt to click the cell that best corresponds to the text
         For example, to click something in the top-left area, you might use row=2, col=3.
 
         YOUR MEMORY OF RECENT ACTIONS:
@@ -99,6 +101,9 @@ class Brain:
         - If action is "type", "text" is REQUIRED.
         - "row" must be an integer between 1 and 40.
         - "col" must be an integer between 1 and 60.
+        - For "type" action, you can use special key commands in the text:
+          {enter}, {tab}, {backspace}, {delete}, {space}, {escape}, {up}, {down}, {left}, {right}
+          Example: "hello{enter}" types "hello" then presses Enter.
         """
 
         user_content = f"{context}\nAnalyze this screen state."

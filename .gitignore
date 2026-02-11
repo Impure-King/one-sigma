@@ -1,3 +1,5 @@
 .venv/
 notebooks/
 .env
+reports/
+session_images/

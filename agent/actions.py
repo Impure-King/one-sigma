@@ -18,7 +18,35 @@ class Hands:
 
     def type_text(self, text):
         try:
-            pyautogui.write(text, interval=0.1)
+            # Handle special key commands in text like {enter}, {tab}, {backspace}, etc.
+            i = 0
+            while i < len(text):
+                if text[i] == '{' and '}' in text[i:]:
+                    close_idx = text.index('}', i)
+                    key_command = text[i+1:close_idx].lower()
+                    # Map common key names
+                    key_map = {
+                        'enter': 'return',
+                        'tab': 'tab',
+                        'backspace': 'backspace',
+                        'delete': 'delete',
+                        'space': 'space',
+                        'shift': 'shift',
+                        'ctrl': 'ctrl',
+                        'alt': 'alt',
+                        'escape': 'escape',
+                        'up': 'up',
+                        'down': 'down',
+                        'left': 'left',
+                        'right': 'right'
+                    }
+                    if key_command in key_map:
+                        pyautogui.press(key_map[key_command])
+                        time.sleep(0.1)
+                    i = close_idx + 1
+                else:
+                    pyautogui.write(text[i], interval=0.1)
+                    i += 1
             return True
         except Exception as e:
             print(f"Error typing text: {e}")
