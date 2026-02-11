@@ -1,8 +1,0 @@
-Failed to generate summary: name 'OpenAI' is not defined
-
-Fallback raw log:
-[01:30:56] info: Session images will be saved to: session_images\20260208_013056
-[01:30:56] info: Launching C:\Users\rossm\Documents\TestApps\dist\myapp2\myapp2.exe...
-[01:30:56] action: Application launched. Waiting for it to stabilize...
-[01:30:59] error: Runtime error in loop: '_thread._local' object has no attribute 'srcdc'
-[01:30:59] info: Report saved to reports/report_20260208_013059.json

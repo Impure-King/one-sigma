@@ -1,9 +1,0 @@
-Report (Standard) - (generated fallback due to error: Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{"error":{"message":"<400> InternalError.Algo.InvalidParameter: The input messages do not contain elements with the role of user","type":"invalid_request_error","param":null,"code":"invalid_parameter_error"},"id":"chatcmpl-e6a13b6c-2b6f-9c8f-97db-1e2d420d257d","request_id":"e6a13b6c-2b6f-9c8f-97db-1e2d420d257d"}', 'provider_name': 'Alibaba', 'is_byok': False}}, 'user_id': 'user_39MlwtdW6R3XmcvR4quZy9YufQh'})
-
-[01:40:34] - INFO: Session images will be saved to: session_images\20260208_014034
-[01:40:34] - INFO: Launching C:\Users\rossm\Documents\TestApps\dist\myapp2\myapp2.exe...
-[01:40:34] - ACTION: Application launched. Waiting for it to stabilize...
-[01:40:38] - INFO: Step 1: Analyzing screen (Grid Mode)...
-[01:41:21] - THOUGHT: Starting fresh with no previous clicks, I should explore the main interface. The top navigation tabs are a primary area to interact with. 'New Test' is likely a key feature to start testing, and clicking it will allow me to see how the application responds. Avoiding yellow highlights isn't necessary here since there are none.
-[01:41:21] - ACTION: Clicking Grid [3, 55] at pixel (1744, 75)
-[01:41:22] - INFO: Report saved to reports/report_20260208_014122.json

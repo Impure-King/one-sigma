@@ -1,9 +1,0 @@
-Report (Standard) - (generated fallback due to error: Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{"error":{"message":"<400> InternalError.Algo.InvalidParameter: The input messages do not contain elements with the role of user","type":"invalid_request_error","param":null,"code":"invalid_parameter_error"},"id":"chatcmpl-879fcc8e-c6e4-9a60-9592-41ef242fe434","request_id":"879fcc8e-c6e4-9a60-9592-41ef242fe434"}', 'provider_name': 'Alibaba', 'is_byok': False}}, 'user_id': 'user_39MlwtdW6R3XmcvR4quZy9YufQh'})
-
-[01:40:16] - INFO: Session images will be saved to: session_images\20260208_014016
-[01:40:16] - INFO: Launching C:\Users\rossm\Documents\TestApps\dist\myapp2\myapp2.exe...
-[01:40:16] - ACTION: Application launched. Waiting for it to stabilize...
-[01:40:19] - INFO: Step 1: Analyzing screen (Grid Mode)...
-[01:40:57] - THOUGHT: The application is currently in 'Live Test' mode, waiting for an agent to start. Since there are no yellow highlighted cells (indicating no prior clicks), I need to explore key features. Clicking 'New Test' will likely initiate a new test workflow, which is a primary function. The 'New Test' tab is located in the top navigation bar, so I'll target its position.
-[01:40:57] - ACTION: Clicking Grid [5, 50] at pixel (1584, 135)
-[01:40:58] - INFO: Report saved to reports/report_20260208_014058.json
